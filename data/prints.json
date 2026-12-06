@@ -28,6 +28,20 @@
           "stripeUrl": "test1"
         }
       ]
+    },
+    {
+      "id": "test2",
+      "title": "test2",
+      "location": "test2",
+      "image": "/images/bussojetty-2.jpg",
+      "description": "test2",
+      "sizes": [
+        {
+          "label": "40x50",
+          "price": 80,
+          "stripeUrl": "test2"
+        }
+      ]
     }
   ]
 }
