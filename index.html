@@ -76,6 +76,17 @@
       border: 0 solid transparent;
       box-shadow: 0 22px 44px -12px rgba(0, 0, 0, 0.85);
     }
+    .art-image-inner {
+      width: 100%;
+      height: auto;
+    }
+    #modal-art-img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 62vh;
+      object-fit: contain;
+    }
   </style>
 </head>
 <body class="bg-charcoal-900 text-gray-100 font-sans antialiased selection:bg-ochre-500/30 selection:text-amber-200">
@@ -386,13 +397,13 @@
           </div>
 
           <!-- Simulated Artwork Frame -->
-          <div id="modal-art-frame" class="art-frame-wrapper art-frame-matted max-w-md w-full">
+          <div id="modal-art-frame" class="art-frame-wrapper art-frame-matted">
             <div class="art-image-inner overflow-hidden bg-charcoal-950">
               <img
                 id="modal-art-img"
                 src=""
                 alt="Selected Fine Art Print"
-                class="w-full max-h-[360px] object-cover block"
+                class="w-full h-auto max-h-[62vh] object-contain block"
               />
             </div>
             <!-- Artist Signature on Mat Board -->
