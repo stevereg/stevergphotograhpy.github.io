@@ -11,12 +11,20 @@ collections:
     label: "Fine Art Prints"
     files:
       - name: "prints"
-        label: "Gallery & Hero Image"
+        label: "Gallery, Hero & Default Pricing"
         file: "data/prints.json"
         fields:
           - name: "hero_image"
             label: "Main Page Hero Background Image"
             widget: "image"
+          - name: "default_sizes"
+            label: "Default Print Sizes & Stripe Links (Applies to All Prints)"
+            widget: "list"
+            summary: "{{fields.label}} - ${{fields.price}} AUD"
+            fields:
+              - { name: "label", label: "Size / Frame Option", widget: "string" }
+              - { name: "price", label: "Price (AUD)", widget: "number" }
+              - { name: "stripeUrl", label: "Stripe Payment Link", widget: "string" }
           - name: "prints"
             label: "Prints Gallery"
             widget: "list"
@@ -29,8 +37,9 @@ collections:
               - { name: "image", label: "Photo", widget: "image" }
               - { name: "description", label: "Description", widget: "text" }
               - name: "sizes"
-                label: "Sizes & Stripe Links"
+                label: "Custom Sizes Override (Leave Empty to Use Default Sizes Above)"
                 widget: "list"
+                required: false
                 summary: "{{fields.label}} - ${{fields.price}} AUD"
                 fields:
                   - { name: "label", label: "Size / Frame Option", widget: "string" }
