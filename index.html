@@ -127,7 +127,7 @@
        ========================================================= -->
   <section class="relative min-h-[72vh] sm:min-h-[78vh] flex items-center justify-center overflow-hidden border-b border-charcoal-600/60">
     <!-- Background Landscape Image -->
-    <img
+   <img
       src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=2000&q=85"
       onerror="this.src='https://placehold.co/1920x1080/181A1D/9CA3AF?text=Steve+Rg+Photography'"
       alt="Western Australian Granite and Outback Landscape"
@@ -463,109 +463,14 @@
        PORTFOLIO DATA & INTERACTIVE APPLICATION LOGIC
        ========================================================= -->
   <script>
-    /**
-     * PRINTS_DATA Configuration Array
-     * ---------------------------------------------------------
-     * Edit this array to add new photographs, update descriptions,
-     * swap local image paths (e.g., 'images/cave-hill-1.jpg'),
-     * and paste your live Stripe Payment Links (https://buy.stripe.com/...).
-     */
-    const PRINTS_DATA = [
-      {
-        id: 'cave-hill-monolith',
-        title: 'Cave Hill Monolith',
-        location: 'Goldfields Woodlands, WA',
-        aspect: 'landscape',
-        image: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1400&q=85',
-        description: 'Weathered burnt-orange granite monolith rising out of the Goldfields bushland beneath moody overcast clouds. Rich mineral streaking and rugged surface textures stand out against the muted outback sky.',
-        options: [
-          { label: 'A4 Unframed Archival Print', price: 85, isFramed: false, stripeUrl: 'https://buy.stripe.com/test_cavehill_a4_unframed' },
-          { label: 'A3 Unframed Archival Print', price: 135, isFramed: false, stripeUrl: 'https://buy.stripe.com/test_cavehill_a3_unframed' },
-          { label: 'A2 Unframed Archival Print', price: 195, isFramed: false, stripeUrl: 'https://buy.stripe.com/test_cavehill_a2_unframed' },
-          { label: 'A3 Framed & Matted — Matte Black', price: 245, isFramed: true, stripeUrl: 'https://buy.stripe.com/test_cavehill_a3_framed' },
-          { label: 'A2 Framed & Matted — Matte Black', price: 340, isFramed: true, stripeUrl: 'https://buy.stripe.com/test_cavehill_a2_framed' }
-        ]
-      },
-      {
-        id: 'outback-blossom-granite',
-        title: 'Outback Blossom & Granite',
-        location: 'Goldfields Woodlands, WA',
-        aspect: 'landscape',
-        image: 'https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1400&q=85',
-        description: 'A resilient golden-flowering native shrub anchored in textured granite slabs, overlooking an endless expanse of Western Australian woodlands under gathering storm clouds.',
-        options: [
-          { label: 'A4 Unframed Archival Print', price: 85, isFramed: false, stripeUrl: 'https://buy.stripe.com/test_blossom_a4_unframed' },
-          { label: 'A3 Unframed Archival Print', price: 135, isFramed: false, stripeUrl: 'https://buy.stripe.com/test_blossom_a3_unframed' },
-          { label: 'A2 Unframed Archival Print', price: 195, isFramed: false, stripeUrl: 'https://buy.stripe.com/test_blossom_a2_unframed' },
-          { label: 'A3 Framed & Matted — Matte Black', price: 245, isFramed: true, stripeUrl: 'https://buy.stripe.com/test_blossom_a3_framed' },
-          { label: 'A2 Framed & Matted — Matte Black', price: 340, isFramed: true, stripeUrl: 'https://buy.stripe.com/test_blossom_a2_framed' }
-        ]
-      },
-      {
-        id: 'desert-scrub-dusk',
-        title: 'Desert Scrub at Dusk',
-        location: 'Goldfields, WA',
-        aspect: 'landscape',
-        image: 'https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?auto=format&fit=crop&w=1400&q=85',
-        description: 'Captured low to the red earth at golden hour—vibrant native scrub isolated with shallow depth of field against warm outback ridges and a cool twilight horizon.',
-        options: [
-          { label: 'A4 Unframed Archival Print', price: 85, isFramed: false, stripeUrl: 'https://buy.stripe.com/test_scrub_a4_unframed' },
-          { label: 'A3 Unframed Archival Print', price: 135, isFramed: false, stripeUrl: 'https://buy.stripe.com/test_scrub_a3_unframed' },
-          { label: 'A2 Unframed Archival Print', price: 195, isFramed: false, stripeUrl: 'https://buy.stripe.com/test_scrub_a2_unframed' },
-          { label: 'A3 Framed & Matted — Matte Black', price: 245, isFramed: true, stripeUrl: 'https://buy.stripe.com/test_scrub_a3_framed' },
-          { label: 'A2 Framed & Matted — Matte Black', price: 340, isFramed: true, stripeUrl: 'https://buy.stripe.com/test_scrub_a2_framed' }
-        ]
-      },
-      {
-        id: 'morning-mist-water',
-        title: 'Morning Mist on the Water',
-        location: 'Western Australia',
-        aspect: 'portrait',
-        image: 'https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1400&q=85',
-        description: 'A quiet, minimalist study in stillness—a moored tinny resting on glassy water while the early morning sun diffuses softly through dense coastal fog.',
-        options: [
-          { label: 'A4 Unframed Archival Print', price: 85, isFramed: false, stripeUrl: 'https://buy.stripe.com/test_mist_a4_unframed' },
-          { label: 'A3 Unframed Archival Print', price: 135, isFramed: false, stripeUrl: 'https://buy.stripe.com/test_mist_a3_unframed' },
-          { label: 'A2 Unframed Archival Print', price: 195, isFramed: false, stripeUrl: 'https://buy.stripe.com/test_mist_a2_unframed' },
-          { label: 'A3 Framed & Matted — Matte Black', price: 245, isFramed: true, stripeUrl: 'https://buy.stripe.com/test_mist_a3_framed' },
-          { label: 'A2 Framed & Matted — Matte Black', price: 340, isFramed: true, stripeUrl: 'https://buy.stripe.com/test_mist_a2_framed' }
-        ]
-      },
-      {
-        id: 'karri-forest-milky-way',
-        title: 'Karri Forest Milky Way',
-        location: 'South West, WA',
-        aspect: 'portrait',
-        image: 'https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1400&q=85',
-        description: 'The Galactic core arching above towering southern eucalyptus trunks and a winding gravel bush track under pristine, unpolluted dark skies.',
-        options: [
-          { label: 'A4 Unframed Archival Print', price: 85, isFramed: false, stripeUrl: 'https://buy.stripe.com/test_milkyway_a4_unframed' },
-          { label: 'A3 Unframed Archival Print', price: 135, isFramed: false, stripeUrl: 'https://buy.stripe.com/test_milkyway_a3_unframed' },
-          { label: 'A2 Unframed Archival Print', price: 195, isFramed: false, stripeUrl: 'https://buy.stripe.com/test_milkyway_a2_unframed' },
-          { label: 'A3 Framed & Matted — Matte Black', price: 245, isFramed: true, stripeUrl: 'https://buy.stripe.com/test_milkyway_a3_framed' },
-          { label: 'A2 Framed & Matted — Matte Black', price: 340, isFramed: true, stripeUrl: 'https://buy.stripe.com/test_milkyway_a2_framed' }
-        ]
-      },
-      {
-        id: 'turquoise-coastline-aerial',
-        title: 'Turquoise Coastline Aerial',
-        location: 'Western Australia',
-        aspect: 'portrait',
-        image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1400&q=85',
-        description: 'Clean aerial perspective of crystal-clear turquoise Indian Ocean swells meeting pale coastal sandbars along the Western Australian shoreline.',
-        options: [
-          { label: 'A4 Unframed Archival Print', price: 85, isFramed: false, stripeUrl: 'https://buy.stripe.com/test_aerial_a4_unframed' },
-          { label: 'A3 Unframed Archival Print', price: 135, isFramed: false, stripeUrl: 'https://buy.stripe.com/test_aerial_a3_unframed' },
-          { label: 'A2 Unframed Archival Print', price: 195, isFramed: false, stripeUrl: 'https://buy.stripe.com/test_aerial_a2_unframed' },
-          { label: 'A3 Framed & Matted — Matte Black', price: 245, isFramed: true, stripeUrl: 'https://buy.stripe.com/test_aerial_a3_framed' },
-          { label: 'A2 Framed & Matted — Matte Black', price: 340, isFramed: true, stripeUrl: 'https://buy.stripe.com/test_aerial_a2_framed' }
-        ]
-      }
-    ];
+let PRINTS_DATA = [];
 
-    // State variables for Modal Configurator
-    let activePrint = null;
-    let selectedOptionIndex = 3; // Default to A3 Framed & Matted
+function resolveImg(path) {
+  if (!path) return '';
+  if (path.startsWith('http')) return path;
+  const clean = path.replace(/^\/+/, '');
+  return `https://raw.githubusercontent.com/stevereg/stevergphotograhpy.github.io/main/${clean}`;
+}
 
     // DOM Elements
     const galleryGrid = document.getElementById('gallery-grid');
@@ -787,7 +692,7 @@
     });
 
     // Initialize Gallery on Load
-    renderGallery();
+    initCMS();
   </script>
 </body>
 </html>
