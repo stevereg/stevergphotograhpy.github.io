@@ -1,4 +1,19 @@
 {
   "hero_image": "/images/hero-banner.jpg.jpg",
-  "prints": []
+  "prints": [
+    {
+      "id": "Test",
+      "title": "test",
+      "location": "test",
+      "image": "/images/DRYANDRIA-MILKYWAYFB.jpg",
+      "description": "Test",
+      "sizes": [
+        {
+          "label": "test",
+          "price": 80,
+          "stripeUrl": "NA"
+        }
+      ]
+    }
+  ]
 }
