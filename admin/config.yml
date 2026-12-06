@@ -7,11 +7,11 @@ media_folder: "images"
 public_folder: "images"
 
 collections:
-  - name: "site_data"
-    label: "Print Store & Site Settings"
+  - name: "prints_collection"
+    label: "Fine Art Prints"
     files:
       - name: "prints"
-        label: "Available Fine Art Prints"
+        label: "Gallery & Hero Image"
         file: "data/prints.json"
         fields:
           - name: "hero_image"
@@ -35,3 +35,19 @@ collections:
                   - { name: "label", label: "Size / Frame Option", widget: "string" }
                   - { name: "price", label: "Price (AUD)", widget: "number" }
                   - { name: "stripeUrl", label: "Stripe Payment Link", widget: "string" }
+
+  - name: "pages_collection"
+    label: "Pages & Site Info"
+    files:
+      - name: "pages"
+        label: "Hero Text, Framing & About"
+        file: "data/pages.json"
+        fields:
+          - { name: "hero_eyebrow", label: "Hero Top Tagline", widget: "string", default: "Archival Fine Art Editions" }
+          - { name: "hero_heading", label: "Main Hero Headline", widget: "string", default: "Quiet Landscapes of Western Australia" }
+          - { name: "hero_subtext", label: "Hero Subtitle", widget: "text" }
+          - { name: "framing_paper", label: "01 / Archival Paper Details", widget: "text" }
+          - { name: "framing_matting", label: "02 / Custom Framing Details", widget: "text" }
+          - { name: "framing_shipping", label: "03 / Delivery & Pickup Details", widget: "text" }
+          - { name: "about_bio", label: "About / Behind the Lens Bio", widget: "text" }
+          - { name: "contact_email", label: "Enquiry Email Address", widget: "string", default: "hello@stevergphotography.com.au" }
