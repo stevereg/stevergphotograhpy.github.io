@@ -1,0 +1,38 @@
+YAML
+backend:
+  name: github
+  repo: stevereg/stevergphotograhpy.github.io
+  branch: main
+
+media_folder: "images"
+public_folder: "images"
+
+collections:
+  - name: "site_data"
+    label: "Print Store & Site Settings"
+    files:
+      - name: "prints"
+        label: "Available Fine Art Prints"
+        file: "data/prints.json"
+        fields:
+          - name: "hero_image"
+            label: "Main Page Hero Background Image"
+            widget: "image"
+          - name: "prints"
+            label: "Prints Gallery"
+            widget: "list"
+            summary: "{{fields.title}} — {{fields.location}}"
+            fields:
+              - { name: "id", label: "ID (e.g. cave-hill-1)", widget: "string" }
+              - { name: "title", label: "Print Title", widget: "string" }
+              - { name: "location", label: "Location", widget: "string" }
+              - { name: "image", label: "Photo", widget: "image" }
+              - { name: "description", label: "Description", widget: "text" }
+              - name: "sizes"
+                label: "Sizes & Stripe Links"
+                widget: "list"
+                summary: "{{fields.label}} — ${{fields.price}} AUD"
+                fields:
+                  - { name: "label", label: "Size / Frame Option", widget: "string" }
+                  - { name: "price", label: "Price (AUD)", widget: "number" }
+                  - { name: "stripeUrl", label: "Stripe Payment Link", widget: "string" }
