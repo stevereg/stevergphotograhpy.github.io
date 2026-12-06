@@ -1,47 +1,53 @@
 {
   "hero_image": "/images/hero-banner.jpg.jpg",
+  "default_sizes": [
+    {
+      "label": "A3 Fine Art Print (Unframed)",
+      "price": 85,
+      "stripeUrl": "https://buy.stripe.com/test_placeholder"
+    },
+    {
+      "label": "A3 Matted & Framed (Black Timber)",
+      "price": 195,
+      "stripeUrl": "https://buy.stripe.com/test_placeholder"
+    },
+    {
+      "label": "A2 Fine Art Print (Unframed)",
+      "price": 145,
+      "stripeUrl": "https://buy.stripe.com/test_placeholder"
+    },
+    {
+      "label": "A2 Matted & Framed (Black Timber)",
+      "price": 295,
+      "stripeUrl": "https://buy.stripe.com/test_placeholder"
+    },
+    {
+      "label": "A1 Matted & Framed (Black Timber)",
+      "price": 465,
+      "stripeUrl": "https://buy.stripe.com/test_placeholder"
+    }
+  ],
   "prints": [
     {
-      "id": "Test",
-      "title": "test",
-      "location": "test",
+      "id": "dryandria-milky-way",
+      "title": "Dryandra Milky Way",
+      "location": "Dryandra Woodland, WA",
       "image": "/images/DRYANDRIA-MILKYWAYFB.jpg",
-      "description": "Test",
-      "sizes": [
-        {
-          "label": "test",
-          "price": 80,
-          "stripeUrl": "NA"
-        }
-      ]
+      "description": "Milky Way rising above the jarrah and wandoo forest road in Dryandra Woodland."
     },
     {
-      "id": "test1",
-      "title": "test1",
-      "location": "test1",
+      "id": "burns-beach-sunset",
+      "title": "Burns Beach Sunset",
+      "location": "Burns Beach, WA",
       "image": "/images/BURNSJAN26-2.jpg",
-      "description": "test1",
-      "sizes": [
-        {
-          "label": "85x40",
-          "price": 80,
-          "stripeUrl": "test1"
-        }
-      ]
+      "description": "Golden sunset waves washing over coastal limestone rocks along the northern Perth coast."
     },
     {
-      "id": "test2",
-      "title": "test2",
-      "location": "test2",
+      "id": "busselton-jetty",
+      "title": "Busselton Jetty",
+      "location": "Busselton, WA",
       "image": "/images/bussojetty-2.jpg",
-      "description": "test2",
-      "sizes": [
-        {
-          "label": "40x50",
-          "price": 80,
-          "stripeUrl": "test2"
-        }
-      ]
+      "description": "Calm twilight reflections along the historic Busselton Jetty in Geographe Bay."
     }
   ]
 }
