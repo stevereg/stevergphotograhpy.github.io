@@ -20,6 +20,7 @@ collections:
           - name: "prints"
             label: "Prints Gallery"
             widget: "list"
+            required: false
             summary: "{{fields.title}} - {{fields.location}}"
             fields:
               - { name: "id", label: "ID (e.g. cave-hill-1)", widget: "string" }
