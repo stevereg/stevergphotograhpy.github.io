@@ -127,8 +127,9 @@
        ========================================================= -->
   <section class="relative min-h-[72vh] sm:min-h-[78vh] flex items-center justify-center overflow-hidden border-b border-charcoal-600/60">
     <!-- Background Landscape Image -->
-   <img
-      src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=2000&q=85"
+    <img
+      id="hero-img"
+      src="https://raw.githubusercontent.com/stevereg/stevergphotograhpy.github.io/main/images/hero-banner.jpg"
       onerror="this.src='https://placehold.co/1920x1080/181A1D/9CA3AF?text=Steve+Rg+Photography'"
       alt="Western Australian Granite and Outback Landscape"
       class="absolute inset-0 w-full h-full object-cover object-center scale-105 opacity-45"
@@ -139,14 +140,14 @@
 
     <!-- Hero Content -->
     <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 text-center py-20">
-      <p class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-charcoal-800/80 border border-charcoal-600 text-xs uppercase tracking-[0.22em] text-ochre-400 mb-6">
+      <p id="hero-eyebrow" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-charcoal-800/80 border border-charcoal-600 text-xs uppercase tracking-[0.22em] text-ochre-400 mb-6">
         <span class="w-1.5 h-1.5 rounded-full bg-ochre-500"></span>
-        Fine Art Print Editions
+        <span>Fine Art Print Editions</span>
       </p>
-      <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl font-medium tracking-tight text-gray-100 leading-[1.12]">
+      <h1 id="hero-heading" class="font-serif text-4xl sm:text-5xl md:text-6xl font-medium tracking-tight text-gray-100 leading-[1.12]">
         Western Australian<br class="hidden sm:inline" /> Fine Art Photography
       </h1>
-      <p class="mt-5 max-w-2xl mx-auto text-base sm:text-lg text-gray-300 font-light leading-relaxed">
+      <p id="hero-subtext" class="mt-5 max-w-2xl mx-auto text-base sm:text-lg text-gray-300 font-light leading-relaxed">
         Archival pigment prints and custom-framed works capturing the raw granite of the Goldfields, quiet coastal waters, and southern night skies—printed locally in Perth, WA.
       </p>
       <div class="mt-9 flex flex-col sm:flex-row items-center justify-center gap-4">
@@ -161,7 +162,7 @@
   </section>
 
   <!-- =========================================================
-       CURATED PRINT GALLERY (NO CATEGORY FILTERS)
+       CURATED PRINT GALLERY
        ========================================================= -->
   <section id="gallery" class="py-20 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
@@ -174,7 +175,7 @@
       </p>
     </div>
 
-    <!-- Gallery Grid Populated Dynamically via PRINTS_DATA -->
+    <!-- Gallery Grid Populated Dynamically via Sveltia CMS -->
     <div id="gallery-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
       <!-- Cards injected by JS -->
     </div>
@@ -202,7 +203,7 @@
             </svg>
           </div>
           <h3 class="text-lg font-medium text-gray-100">Archival Pigment Printing</h3>
-          <p class="mt-2.5 text-sm text-gray-400 leading-relaxed">
+          <p id="framing-paper" class="mt-2.5 text-sm text-gray-400 leading-relaxed">
             Printed locally in Perth on museum-grade 310gsm cotton rag and exhibition lustre fine art paper, delivering deep charcoal shadows and subtle tonal transitions.
           </p>
         </div>
@@ -215,7 +216,7 @@
             </svg>
           </div>
           <h3 class="text-lg font-medium text-gray-100">Custom Framing &amp; Matting</h3>
-          <p class="mt-2.5 text-sm text-gray-400 leading-relaxed">
+          <p id="framing-matting" class="mt-2.5 text-sm text-gray-400 leading-relaxed">
             Ready-to-hang frames feature a slim matte-black timber profile, crisp acid-free off-white mat board, and optically clear glazing that lets the print breathe on any wall.
           </p>
         </div>
@@ -228,7 +229,7 @@
             </svg>
           </div>
           <h3 class="text-lg font-medium text-gray-100">Perth Pickup &amp; AU Shipping</h3>
-          <p class="mt-2.5 text-sm text-gray-400 leading-relaxed">
+          <p id="framing-shipping" class="mt-2.5 text-sm text-gray-400 leading-relaxed">
             Unframed prints ship rolled in heavy-duty archival tubes Australia-wide. Framed pieces are available for complimentary Perth metro pickup or insured courier delivery.
           </p>
         </div>
@@ -261,7 +262,7 @@
         <h2 class="font-serif text-3xl sm:text-4xl text-gray-100 leading-tight">
           Chasing quiet light, weathered granite, and vast horizons across WA.
         </h2>
-        <p class="text-gray-300 text-base leading-relaxed font-light">
+        <p id="about-bio" class="text-gray-300 text-base leading-relaxed font-light">
           Based in Perth, Western Australia, my work is driven by the contrast between the rugged, ancient interior of the Goldfields and the calm, minimalist beauty of the Western Australian coast.
         </p>
         <p class="text-gray-400 text-sm sm:text-base leading-relaxed font-light">
@@ -447,7 +448,7 @@
             <!-- Stripe Link Notice / Preview Box -->
             <div id="stripe-notice" class="hidden mt-3 p-3 rounded-xl bg-charcoal-900 border border-ochre-500/40 text-xs text-gray-300 leading-relaxed">
               <p class="font-medium text-ochre-400 mb-1">Stripe Payment Link Ready:</p>
-              <p>This button points to <code id="stripe-url-display" class="text-gray-100 bg-charcoal-800 px-1.5 py-0.5 rounded"></code>. Replace the placeholder URLs in <code class="text-gray-200">PRINTS_DATA</code> with your live Stripe Payment Links.</p>
+              <p>This button points to <code id="stripe-url-display" class="text-gray-100 bg-charcoal-800 px-1.5 py-0.5 rounded"></code>. Replace the placeholder URLs in Sveltia CMS with your live Stripe Payment Links.</p>
             </div>
 
             <p class="mt-3 text-[11px] text-gray-400 text-center">
@@ -463,14 +464,16 @@
        PORTFOLIO DATA & INTERACTIVE APPLICATION LOGIC
        ========================================================= -->
   <script>
-let PRINTS_DATA = [];
+    let PRINTS_DATA = [];
+    let activePrint = null;
+    let selectedOptionIndex = 0;
 
-function resolveImg(path) {
-  if (!path) return '';
-  if (path.startsWith('http')) return path;
-  const clean = path.replace(/^\/+/, '');
-  return `https://raw.githubusercontent.com/stevereg/stevergphotograhpy.github.io/main/${clean}`;
-}
+    function resolveImg(path) {
+      if (!path) return '';
+      if (path.startsWith('http')) return path;
+      const clean = path.replace(/^\/+/, '');
+      return `https://raw.githubusercontent.com/stevereg/stevergphotograhpy.github.io/main/${clean}`;
+    }
 
     // DOM Elements
     const galleryGrid = document.getElementById('gallery-grid');
@@ -495,8 +498,18 @@ function resolveImg(path) {
      * Render all curated prints into the gallery grid
      */
     function renderGallery() {
+      if (!PRINTS_DATA.length) {
+        galleryGrid.innerHTML = `
+          <div class="col-span-full text-center py-12 text-gray-400 border border-charcoal-700 rounded-2xl bg-charcoal-850">
+            No prints published yet. Add your first photograph in <code class="text-ochre-400">/admin/</code> and click Save.
+          </div>
+        `;
+        return;
+      }
+
       galleryGrid.innerHTML = PRINTS_DATA.map((item) => {
-        const startingPrice = Math.min(...item.options.map(o => o.price));
+        const prices = item.options.map(o => o.price).filter(p => !isNaN(p));
+        const startingPrice = prices.length ? Math.min(...prices) : 85;
         return `
           <article
             data-print-id="${item.id}"
@@ -534,7 +547,6 @@ function resolveImg(path) {
         `;
       }).join('');
 
-      // Attach click listeners to each print card
       document.querySelectorAll('.print-card').forEach((card) => {
         card.addEventListener('click', () => {
           const id = card.getAttribute('data-print-id');
@@ -577,7 +589,6 @@ function resolveImg(path) {
       activePrint = PRINTS_DATA.find(p => p.id === printId);
       if (!activePrint) return;
 
-      // Default to first framed option if available, otherwise index 0
       const defaultFramedIdx = activePrint.options.findIndex(o => o.isFramed);
       selectedOptionIndex = defaultFramedIdx !== -1 ? defaultFramedIdx : 0;
 
@@ -634,6 +645,7 @@ function resolveImg(path) {
      */
     function updateSelectedOptionUI() {
       const currentOption = activePrint.options[selectedOptionIndex];
+      if (!currentOption) return;
       modalSelectedPrice.textContent = `$${currentOption.price} AUD`;
       stripeCheckoutBtn.href = currentOption.stripeUrl;
       stripeUrlDisplay.textContent = currentOption.stripeUrl;
@@ -691,7 +703,62 @@ function resolveImg(path) {
       enquiryForm.reset();
     });
 
-    // Initialize Gallery on Load
+    // Initialize Gallery & Sveltia CMS Data on Load
+    async function initCMS() {
+      const v = '?v=' + Date.now();
+      try {
+        const pageRes = await fetch('data/pages.json' + v);
+        if (pageRes.ok) {
+          const page = await pageRes.json();
+          if (page.hero_heading) document.getElementById('hero-heading').textContent = page.hero_heading;
+          if (page.hero_subtext) document.getElementById('hero-subtext').textContent = page.hero_subtext;
+          if (page.framing_paper) document.getElementById('framing-paper').textContent = page.framing_paper;
+          if (page.framing_matting) document.getElementById('framing-matting').textContent = page.framing_matting;
+          if (page.framing_shipping) document.getElementById('framing-shipping').textContent = page.framing_shipping;
+          if (page.about_bio) document.getElementById('about-bio').textContent = page.about_bio;
+        }
+      } catch (err) {
+        console.error('Error loading pages.json:', err);
+      }
+
+      try {
+        const res = await fetch('data/prints.json' + v);
+        if (res.ok) {
+          const data = await res.json();
+          const heroEl = document.getElementById('hero-img');
+          if (heroEl && data.hero_image) {
+            heroEl.src = resolveImg(data.hero_image);
+          }
+          if (Array.isArray(data.prints)) {
+            PRINTS_DATA = data.prints.map(p => {
+              const rawSizes = (p.sizes && p.sizes.length)
+                ? p.sizes
+                : [{ label: 'A3 Fine Art Print (Unframed)', price: 85, stripeUrl: 'https://buy.stripe.com/test_placeholder' }];
+
+              return {
+                id: p.id || 'print-' + Math.random().toString(36).slice(2, 7),
+                title: p.title || 'Untitled Print',
+                location: p.location || 'Western Australia',
+                aspect: p.aspect || 'landscape',
+                image: resolveImg(p.image),
+                description: p.description || '',
+                options: rawSizes.map(s => ({
+                  label: s.label || 'Standard Print',
+                  price: Number(s.price) || 85,
+                  stripeUrl: s.stripeUrl || 'https://buy.stripe.com/test_placeholder',
+                  isFramed: !(s.label || '').toLowerCase().includes('unframed')
+                }))
+              };
+            });
+          }
+        }
+      } catch (err) {
+        console.error('Error loading prints.json:', err);
+      }
+
+      renderGallery();
+    }
+
     initCMS();
   </script>
 </body>
