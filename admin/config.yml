@@ -1,4 +1,3 @@
-
 backend:
   name: github
   repo: stevereg/stevergphotograhpy.github.io
@@ -21,7 +20,7 @@ collections:
           - name: "prints"
             label: "Prints Gallery"
             widget: "list"
-            summary: "{{fields.title}} — {{fields.location}}"
+            summary: "{{fields.title}} - {{fields.location}}"
             fields:
               - { name: "id", label: "ID (e.g. cave-hill-1)", widget: "string" }
               - { name: "title", label: "Print Title", widget: "string" }
@@ -31,7 +30,7 @@ collections:
               - name: "sizes"
                 label: "Sizes & Stripe Links"
                 widget: "list"
-                summary: "{{fields.label}} — ${{fields.price}} AUD"
+                summary: "{{fields.label}} - ${{fields.price}} AUD"
                 fields:
                   - { name: "label", label: "Size / Frame Option", widget: "string" }
                   - { name: "price", label: "Price (AUD)", widget: "number" }
