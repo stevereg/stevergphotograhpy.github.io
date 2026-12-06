@@ -731,11 +731,13 @@
           if (heroEl && data.hero_image) {
             heroEl.src = resolveImg(data.hero_image);
           }
+          const globalSizes = (Array.isArray(data.default_sizes) && data.default_sizes.length)
+            ? data.default_sizes
+            : [{ label: 'A3 Fine Art Print (Unframed)', price: 85, stripeUrl: 'https://buy.stripe.com/test_placeholder' }];
+
           if (Array.isArray(data.prints)) {
             PRINTS_DATA = data.prints.map(p => {
-              const rawSizes = (p.sizes && p.sizes.length)
-                ? p.sizes
-                : [{ label: 'A3 Fine Art Print (Unframed)', price: 85, stripeUrl: 'https://buy.stripe.com/test_placeholder' }];
+              const rawSizes = (p.sizes && p.sizes.length) ? p.sizes : globalSizes;
 
               return {
                 id: p.id || 'print-' + Math.random().toString(36).slice(2, 7),
@@ -753,7 +755,6 @@
               };
             });
           }
-        }
       } catch (err) {
         console.error('Error loading prints.json:', err);
       }
