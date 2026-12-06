@@ -33,21 +33,24 @@
       "title": "Dryandra Milky Way",
       "location": "Dryandra Woodland, WA",
       "image": "/images/DRYANDRIA-MILKYWAYFB.jpg",
-      "description": "Milky Way rising above the jarrah and wandoo forest road in Dryandra Woodland."
+      "description": "Milky Way rising above the jarrah and wandoo forest road in Dryandra Woodland.",
+      "sizes": []
     },
     {
       "id": "burns-beach-sunset",
       "title": "Burns Beach Sunset",
       "location": "Burns Beach, WA",
       "image": "/images/BURNSJAN26-2.jpg",
-      "description": "Golden sunset waves washing over coastal limestone rocks along the northern Perth coast."
+      "description": "Golden sunset waves washing over coastal limestone rocks along the northern Perth coast.",
+      "sizes": []
     },
     {
       "id": "busselton-jetty",
       "title": "Busselton Jetty",
       "location": "Busselton, WA",
       "image": "/images/bussojetty-2.jpg",
-      "description": "Calm twilight reflections along the historic Busselton Jetty in Geographe Bay."
+      "description": "Storm swell washing beneath the timber jetty as moody coastal clouds roll across Geographe Bay.",
+      "sizes": []
     }
   ]
 }
