@@ -14,6 +14,20 @@
           "stripeUrl": "NA"
         }
       ]
+    },
+    {
+      "id": "test1",
+      "title": "test1",
+      "location": "test1",
+      "image": "/images/BURNSJAN26-2.jpg",
+      "description": "test1",
+      "sizes": [
+        {
+          "label": "85x40",
+          "price": 80,
+          "stripeUrl": "test1"
+        }
+      ]
     }
   ]
 }
